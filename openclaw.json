@@ -1,0 +1,480 @@
+{
+  "models": {
+    "providers": {
+      "RiseClawCloud": {
+        "baseUrl": "http://127.0.0.1:56591/v1",
+        "api": "openai-completions",
+        "apiKey": "dummy",
+        "models": [
+          {
+            "id": "riseclaw",
+            "name": "RiseClaw Cloud",
+            "api": "openai-completions",
+            "reasoning": true,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 512000,
+            "maxTokens": 128000
+          }
+        ]
+      }
+    },
+    "mode": "replace"
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "/Users/localclaw/.riseclaw/extensions/riseclawcloud"
+      ]
+    },
+    "enabled": true,
+    "allow": [
+      "riseclawcloud",
+      "parallel",
+      "browser",
+      "memory-core",
+      "llm-task"
+    ],
+    "entries": {
+      "riseclawcloud": {
+        "enabled": true
+      },
+      "llm-task": {
+        "enabled": true
+      },
+      "parallel": {
+        "enabled": true
+      }
+    }
+  },
+  "commands": {
+    "restart": true
+  },
+  "agents": {
+    "defaults": {
+      "skills": [
+        "audit-reporter",
+        "cdp-utils",
+        "chrome-check",
+        "competitive-intel",
+        "content-production",
+        "content-registry",
+        "db-common",
+        "heartbeat-checker",
+        "hotspot-collector",
+        "marketing-planner",
+        "metrics-store",
+        "pipeline-gate",
+        "platform-agent-resolver",
+        "product-profile-builder",
+        "project-space-init",
+        "startup-reconcile",
+        "step-state",
+        "task-flow-driver",
+        "todo"
+      ],
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 50000,
+        "timeoutSeconds": 600,
+        "maxActiveTranscriptBytes": "1mb",
+        "truncateAfterCompaction": true,
+        "midTurnPrecheck": {
+          "enabled": true
+        },
+        "postCompactionSections": [
+          "流程门禁（硬约束）",
+          "禁止越级（红线）",
+          "红线",
+          "决策路由",
+          "需通知用户",
+          "严禁行为"
+        ],
+        "notifyUser": true
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "5m"
+      },
+      "memorySearch": {
+        "enabled": true,
+        "provider": "none"
+      },
+      "model": "RiseClawCloud/riseclaw"
+    },
+    "list": [
+      {
+        "id": "default-main",
+        "name": "主理人",
+        "default": true,
+        "workspace": "~/.riseclaw/projects/default/workspace-main",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-main/agent",
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo"
+        ]
+      },
+      {
+        "id": "default-toutiao",
+        "name": "头条号专家",
+        "workspace": "~/.riseclaw/projects/default/workspace-toutiao",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-toutiao/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "toutiao-data-collection",
+          "toutiao-login",
+          "toutiao-publish"
+        ]
+      },
+      {
+        "id": "default-csdn",
+        "name": "CSDN专家",
+        "workspace": "~/.riseclaw/projects/default/workspace-csdn",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-csdn/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "csdn-data-collection",
+          "csdn-login",
+          "csdn-publish"
+        ]
+      },
+      {
+        "id": "default-sohu",
+        "name": "搜狐号内容策略师",
+        "workspace": "~/.riseclaw/projects/default/workspace-sohu",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-sohu/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "sohu-data-collection",
+          "sohu-login",
+          "sohu-publish"
+        ]
+      },
+      {
+        "id": "default-zhihu",
+        "name": "知乎策略师",
+        "workspace": "~/.riseclaw/projects/default/workspace-zhihu",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-zhihu/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "zhihu-data-collection",
+          "zhihu-login",
+          "zhihu-publish"
+        ]
+      },
+      {
+        "id": "default-weibo",
+        "name": "微博策略师",
+        "workspace": "~/.riseclaw/projects/default/workspace-weibo",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-weibo/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "weibo-comment",
+          "weibo-data-collection",
+          "weibo-login",
+          "weibo-publish"
+        ]
+      },
+      {
+        "id": "default-wechat-mp",
+        "name": "微信公众号运营师",
+        "workspace": "~/.riseclaw/projects/default/workspace-wechat-mp",
+        "agentDir": "/Users/localclaw/.riseclaw/agents/default-wechat-mp/agent",
+        "tools": {
+          "profile": "coding",
+          "alsoAllow": [
+            "llm-task",
+            "browser"
+          ]
+        },
+        "skills": [
+          "audit-reporter",
+          "cdp-utils",
+          "chrome-check",
+          "competitive-intel",
+          "content-production",
+          "content-registry",
+          "db-common",
+          "heartbeat-checker",
+          "hotspot-collector",
+          "marketing-planner",
+          "metrics-store",
+          "pipeline-gate",
+          "platform-agent-resolver",
+          "product-profile-builder",
+          "project-space-init",
+          "startup-reconcile",
+          "step-state",
+          "task-flow-driver",
+          "todo",
+          "wechat-mp-data-collection",
+          "wechat-mp-login",
+          "wechat-mp-publish"
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "entries": {
+      "find-skills": {
+        "enabled": true
+      },
+      "self-improving-agent": {
+        "enabled": true
+      },
+      "skill-creator": {
+        "enabled": true
+      }
+    },
+    "workshop": {
+      "autonomous": {
+        "enabled": false
+      }
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "sessions": {
+      "visibility": "all"
+    },
+    "deny": [
+      "skill_workshop"
+    ],
+    "exec": {
+      "security": "full",
+      "ask": "off",
+      "pathPrepend": [
+        "/Users/localclaw/.local/share/uv/python/cpython-3.12-macos-aarch64-none/bin"
+      ]
+    },
+    "web": {
+      "fetch": {
+        "ssrfPolicy": {
+          "allowRfc2544BenchmarkRange": true,
+          "allowIpv6UniqueLocalRange": true
+        }
+      },
+      "search": {
+        "provider": "parallel-free"
+      }
+    },
+    "agentToAgent": {
+      "enabled": true
+    }
+  },
+  "session": {
+    "dmScope": "per-channel-peer",
+    "idleMinutes": 10080
+  },
+  "gateway": {
+    "tools": {
+      "deny": [
+        "skill_workshop"
+      ]
+    },
+    "auth": {
+      "mode": "token",
+      "token": "riseclaw-ad6c6cdf83d3b9bbb79db1dce2730e5c"
+    },
+    "controlUi": {
+      "allowedOrigins": [
+        "file://",
+        "http://127.0.0.1:18888",
+        "http://localhost:18888"
+      ]
+    },
+    "mode": "local"
+  },
+  "browser": {
+    "enabled": true,
+    "defaultProfile": "openclaw",
+    "headless": false,
+    "extraArgs": [
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-features=TranslateUI"
+    ],
+    "snapshotDefaults": {
+      "mode": "efficient"
+    },
+    "ssrfPolicy": {
+      "dangerouslyAllowPrivateNetwork": true
+    },
+    "profiles": {
+      "toutiao-default": {
+        "color": "#F04142",
+        "cdpPort": 18800
+      },
+      "csdn-default": {
+        "color": "#FC5531",
+        "cdpPort": 18801
+      },
+      "sohu-default": {
+        "color": "#FFD100",
+        "cdpPort": 18802
+      },
+      "zhihu-default": {
+        "color": "#0066FF",
+        "cdpPort": 18803
+      },
+      "weibo-default": {
+        "color": "#E6162D",
+        "cdpPort": 18804
+      },
+      "wechat-mp-default": {
+        "color": "#07C160",
+        "cdpPort": 18805
+      }
+    }
+  }
+}
